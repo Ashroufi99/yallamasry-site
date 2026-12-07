@@ -164,7 +164,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--s
 /* 2026-11-28 one-screen landing */
 .get-app{margin-left:18px;padding:9px 18px;border:1.5px solid var(--ink);border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
 .get-app:hover{background:var(--ink);color:#fff}
-body.landing{height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 30%,#fff 0,var(--sand) 60%)}
+body.landing{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 30%,#fff 0,var(--sand) 60%)}
 body.landing .site-header{position:relative;flex:none}
 .landing-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(12px,3vh,36px) 16px 0}
 .app-icon{width:clamp(54px,9vh,92px);height:auto;border-radius:22%;box-shadow:0 10px 24px rgba(47,111,214,.28)}
@@ -172,21 +172,113 @@ body.landing .site-header{position:relative;flex:none}
 .landing-title span{color:#2f6fd6}
 .landing-lead{margin:0 0 clamp(8px,1.6vh,16px);color:var(--ink-light);font-size:clamp(14px,2vh,18px)}
 .landing-main .app-badge img{height:clamp(38px,5.2vh,50px);width:auto}
-.phones{position:relative;flex:1;min-height:0;width:min(100%,980px);margin-top:clamp(12px,3vh,34px)}
-.phone{position:absolute;bottom:-22%;aspect-ratio:.47;height:112%;border:clamp(6px,1.1vh,11px) solid #14161a;border-radius:clamp(26px,5vh,52px);overflow:hidden;background:#14161a;box-shadow:0 24px 50px rgba(16,41,64,.22)}
-.phone::before{content:"";position:absolute;top:1.6%;left:50%;transform:translateX(-50%);width:30%;height:3.6%;background:#14161a;border-radius:999px;z-index:1}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.phone.center{left:50%;transform:translateX(-50%);z-index:2}
-.phone.left{left:50%;transform:translateX(-128%) rotate(-7deg);transform-origin:bottom center;height:100%;bottom:-24%}
-.phone.right{left:50%;transform:translateX(28%) rotate(7deg);transform-origin:bottom center;height:100%;bottom:-24%}
-@media (max-width:700px){.get-app{display:none}.phone.left{transform:translateX(-112%) rotate(-7deg)}.phone.right{transform:translateX(12%) rotate(7deg)}}
-.phone img.mid{object-position:50% 38%}
-.phone.center{background:#f5e8d2}
-.phone.center img{height:auto;margin-top:10%}
-.phone img.mid{object-position:50% 58%}
-.phone.left{background:#f5e8d2}
-.phone.left img{height:auto;margin-top:10%;object-position:top}
-.phone.left,.phone.right{height:96%;bottom:-6%}
-.phone.left img{height:100%;margin-top:0;object-fit:cover;object-position:center top}
+/* Keep the same screen width and alignment inside each hero frame. */
+.landing-main .phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 740px, 79svh);
+  margin: clamp(12px, 3vh, 34px) auto 0;
+  padding: 8px 10px 18px;
+}
+.landing-main .phone {
+  position: relative;
+  inset: auto;
+  width: 119%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1 / 2.43;
+  justify-self: center;
+  margin: 0;
+  padding: 0;
+  border: clamp(3px, 1.2vw, 9px) solid #14161a;
+  border-radius: clamp(16px, 3.5vw, 42px);
+  overflow: hidden;
+  background: #060912;
+  box-shadow: 0 14px 28px rgba(16, 41, 64, .22);
+  transform-origin: center;
+}
+.landing-main .phone::after { content: none; }
+.landing-main .phone::before {
+  content: "";
+  position: absolute;
+  top: 1.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: 3.6%;
+  background: #14161a;
+  border-radius: 999px;
+  z-index: 1;
+  pointer-events: none;
+}
+.landing-main .phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.landing-main .phone.left { transform: rotate(-7deg); }
+.landing-main .phone.right {
+  background: #000;
+  transform: rotate(7deg);
+}
+.landing-main .phone.center {
+  background: #f6e8ce;
+  transform: none;
+  z-index: 3;
+}
+.landing-main .phone.left img,
+.landing-main .phone.right img { margin-top: 6%; }
+.landing-main .phone.center img { margin-top: 20%; }
+@media (max-width: 700px) {
+  .get-app { display: none; }
+  .landing-main .phones { width: min(100%, 440px); padding-inline: 24px; }
+}
+
 @media (min-width:1100px){.landing-title{max-width:none;font-size:clamp(34px,min(6.4vh,4.2vw),68px)}.landing-main{padding-top:clamp(10px,2.4vh,28px)}.phones{margin-top:clamp(10px,2.4vh,26px)}}
-.phone.center,.phone.left,.phone.right{height:104%;bottom:-10%}
+
+
+.voice-contributor-trigger {
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+}
+.voice-contributor-trigger:hover { border-color: var(--gold); }
+.voice-contributor-trigger .voice-caption {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-light);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.voice-contributor-trigger strong { color: var(--ink); font-size: 19px; }
+.voice-bio {
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  color: var(--ink);
+  background: var(--ivory);
+}
+.voice-bio::backdrop { background: rgba(16, 41, 64, .62); }
+body:has(.voice-bio[open]) { overflow: hidden; }
+.voice-bio form { display: flex; justify-content: end; margin-bottom: 12px; }
+.voice-bio button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--sand);
+  cursor: pointer;
+}
+.voice-bio header { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.voice-bio img { width: clamp(64px, 16vw, 92px); height: auto; border-radius: 16px; }
+.voice-bio h2 { margin: 0 0 4px; font-size: clamp(26px, 5vw, 36px); }
+.voice-bio header p { margin: 0; color: var(--ink-light); }
+.voice-bio > p { margin: 16px 0 0; }

@@ -23,11 +23,22 @@
       <h2>Built with real voices</h2>
       <p>Every word is spoken by someone who uses it every day. Thank you, Ranoona and Dr. Kadriye.</p>
       <div class="voice-contributors" aria-label="Itkalim voice contributors">
-        <figure class="voice-contributor"><img src="assets/kadriye.webp" alt="Cartoon portrait of Dr. Kadriye" width="256" height="256"><figcaption><strong>Dr. Kadriye</strong><span>Turkish voice · Türkçe</span></figcaption></figure>
+        <button class="voice-contributor voice-contributor-trigger" type="button" aria-haspopup="dialog" aria-controls="kadriye-bio">
+          <img src="assets/kadriye.webp" alt="" width="256" height="256">
+          <span class="voice-caption"><strong>Dr. Kadriye</strong><span>Turkish voice · Türkçe</span></span>
+        </button>
         <figure class="voice-contributor"><img src="assets/ranoona.webp" alt="Cartoon portrait of Ranoona" width="256" height="256"><figcaption><strong>Ranoona</strong><span>Egyptian Arabic voice · مصري</span></figcaption></figure>
       </div>
       <div class="btn-row"><a class="button secondary" href="lessons.html">Suggest a language <span aria-hidden="true">→</span></a></div>
     </div></section>
+    <dialog class="voice-bio" id="kadriye-bio" aria-labelledby="kadriye-bio-title">
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+      <header>
+        <img src="assets/kadriye.webp" alt="" width="256" height="256">
+        <div><h2 id="kadriye-bio-title">Dr. Kadriye</h2><p>Turkish Voice · Istanbul, Türkiye</p></div>
+      </header>
+      <p>It's Kadriye, from Istanbul, Türkiye. I have a PhD in Molecular Biology, Genetics and Bioengineering, and I currently work at a university, where I help bring people and exciting research projects together. I speak Turkish and English, and I can understand a little Bulgarian, as I was born in Bulgaria. I love travelling, discovering new places, dancing, listening to music, and exploring different cultures. I enjoy being creative, learning new things, and, most importantly, never losing my sense of curiosity and fun. I believe there's always something new to discover and a little adventure waiting just around the corner!</p>
+    </dialog>
   </main>
   <footer class="site-footer"><div class="wrap footer-row"><div class="footer-copy">© 2026 Ashraf Mostafa. All rights reserved.</div></div></footer>
   <script src="site.js" defer></script>
